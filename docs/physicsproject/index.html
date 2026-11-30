@@ -39,6 +39,8 @@
 		left: 0px;
 		top: 0px;
 		bottom: 0px;
+		width: 100vw;
+		height: 100vh;
 	}
 	</style>
 </head>
@@ -90,6 +92,8 @@
 			<button onclick="setMode('start');">Back</button>
 			<button onclick="resetInputs();">Reset</button>
 		</div>
+		<div class="full mode mode-sim">
+		</div>
 	</div>
 
 	<script>
@@ -113,11 +117,14 @@
 		});
 
 		thing.videos = {};
-		[].forEach(name => {
+		['burn'].forEach(name => {
 			let video = document.createElement('video');
 			video.src = name + '.mp4';
 			video.controls = false;
 			video.load();
+			video.classList.add("full");
+			video.style.display = "none";
+			document.getElementsByClassName('mode-sim')[0].appendChild(video);
 			thing.videos[name] = video;
 		});
 
@@ -270,17 +277,31 @@
 		if (thing.inputs.earthOrbit < 147) {
 			// greenhouse death
 			let time = 365 * 1500 / (148 - thing.inputs.earthOrbit) ** 2;
-			events.push({event: 'greenhouse', time: time});
+			events.push({video: 'greenhouse', time: time});
 		}
 		if (thing.inputs.earthOrbit <= 90) {
 			// burn death
-			events.push({event: 'burn', time: thing.inputs.earthDay / 100});
+			events.push({video: 'burn', time: thing.inputs.earthDay / 100});
 		}
 		if (energy > 0) {
-			events.push({event: 'leave', time: 100});
+			events.push({video: 'leave', time: 100});
 		}
 
 		return events;
+	}
+
+	async function playEvents(events) {
+		for (let i=0; i<events.length; i++) {
+			let event=events[i];
+
+			let video = thing.videos[event.video];
+			video.style.display = undefined;
+
+			video.currentTime = 0;
+			video.play();
+
+			video.style.display = 'none';
+		}
 	}
 
 	</script>
