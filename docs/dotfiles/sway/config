@@ -191,9 +191,11 @@ exec swayidle -w before-sleep 'swaylock -f -c 000000'
 bindsym $mod+z exec swaylock -c 000000
 
 # suspend
+bindsym $mod+Shift+s exec true
 bindsym --release $mod+Shift+s exec systemctl suspend
 
 # hibernate
+bindsym $mod+Shift+d exec true
 bindsym --release $mod+Shift+d exec systemctl hibernate
 
 # password utility (https://github.com/mazorcaz/slpg)
