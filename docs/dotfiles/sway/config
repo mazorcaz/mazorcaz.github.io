@@ -133,18 +133,18 @@ bindsym $mod+minus scratchpad show
 ###########
 
 mode "resize" {
-    # left: shrink width
-    # right: grow width
-    # up: shrink height
-    # down: grow height
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
+	# left: shrink width
+	# right: grow width
+	# up: shrink height
+	# down: grow height
+	bindsym $left resize shrink width 10px
+	bindsym $down resize grow height 10px
+	bindsym $up resize shrink height 10px
+	bindsym $right resize grow width 10px
 
-    # leave mode
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
+	# leave mode
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
 }
 bindsym $mod+r mode "resize"
 
@@ -159,9 +159,9 @@ bar {
 	status_command ~/.config/sway/status.sh
 
 	colors {
-		statusline #ffffff
-		background #323232
-		inactive_workspace #32323200 #32323200 #5c5c5c
+	statusline #ffffff
+	background #323232
+	inactive_workspace #32323200 #32323200 #5c5c5c
 	}
 }
 
@@ -222,9 +222,39 @@ bindsym $mod+i exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
 # dark theme
 exec_always {
-    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+	gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+	gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 }
+
+###########
+# symbols #
+###########
+
+mode "greek" {
+	bindsym a exec wtype α
+	bindsym b exec wtype β
+	bindsym g exec wtype γ
+	bindsym d exec wtype δ
+	bindsym e exec wtype ε
+	bindsym z exec wtype ζ
+	bindsym h exec wtype η
+	bindsym q exec wtype θ
+	bindsym l exec wtype λ
+	bindsym m exec wtype μ
+	bindsym p exec wtype π
+	bindsym r exec wtype ρ
+	bindsym s exec wtype σ
+	bindsym t exec wtype τ
+	bindsym f exec wtype φ
+	bindsym c exec wtype χ
+	bindsym y exec wtype ψ
+	bindsym w exec wtype ω
+
+	bindsym Escape mode "default"
+	bindsym $mod+g mode "default"
+}
+
+bindsym $mod+g mode "greek"
 
 ####################
 # system dependent #
