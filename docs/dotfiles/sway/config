@@ -1,7 +1,7 @@
 # mazorcaz sway config
 #
 # required install:
-# foot wofi grim slurp wl-clipboard swayidle swaylock wlsunset brightnessctl wireplumber
+# foot wofi grim slurp wl-clipboard swayidle swaylock wlsunset brightnessctl wireplumber libglib2.0-bin xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk wtype
 #
 # set up manually:
 # ~/.config/sway/status.sh # specific for your computer and preferences
