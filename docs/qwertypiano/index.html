@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>qwerty piano</title>
+</head>
+<body>
+
+<script>
+let ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+let sounds = {};
+
+async function loadSound(name) {
+	let res = await fetch('sounds/' + name + '.ogg');
+	let data = await res.arrayBuffer();
+	sounds[name] = await ctx.decodeAudioData(data);
+}
+
+loadSound('harp');
+loadSound('pling');
+
+function play(sound, steps = 0) {
+	if (!sounds[sound]) return;
+	if (ctx.state == 'suspended') ctx.resume();
+	
+	let source = ctx.createBufferSource();
+	let gain = ctx.createGain();
+	
+	source.buffer = sounds[sound];
+	source.detune.value = (steps) * 100;
+	gain.gain.value = 1;
+	
+	source.connect(gain);
+	gain.connect(ctx.destination);
+	source.start(0);
+}
+
+let sound = 'harp';
+
+window.addEventListener('keydown', function(e) {
+	if (e.code == 'BracketLeft') sound = 'harp';
+	else if (e.code == 'BracketRight') sound = 'pling';
+});
+
+window.addEventListener('keydown', function(e) {
+	if (e.ctrlKey) return;
+	if (e.repeat) return;
+	
+	let steps;
+	
+	let arr = [
+		'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0',
+		'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP',
+		'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon',
+		'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash'
+	];
+	
+	let index = arr.indexOf(e.code);
+	if (index == -1) return;
+	
+	e.preventDefault();
+	play(sound, index - 12);
+});
+
+</script>
+
+</body>
+</html>
